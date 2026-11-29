@@ -61,12 +61,28 @@ print(len(files),"Dateien")
 out="/home/user/eddies-civ-mod/modpack"
 os.makedirs(out,exist_ok=True)
 shader=[e for e in files.values() if e["path"].startswith("shaderpacks/")]
-idx={"formatVersion":1,"game":"minecraft","versionId":"1.0.0","name":"Eddies Civ Welt",
- "summary":"Eddies Civ Mod 1.1.0 plus ~170 Mods: Performance, Shader, neue Biome, Dungeons, Mobs, Essen, Technik, Skills, Magie, Dörfer, Ambiente, Deko.",
+idx={"formatVersion":1,"game":"minecraft","versionId":"1.1.0","name":"Eddies Civ Welt",
+ "summary":"Eddies Civ Mod 1.1.0 plus ~90 Dateien: Performance, Shader, neue Biome, Dungeons, Mobs, Essen, Technik, Skills, Magie, Dörfer, Ambiente, Deko.",
  "files":[{k:v for k,v in e.items() if not k.startswith("_")} for e in sorted(files.values(),key=lambda e:e["path"])],
  "dependencies":{"minecraft":GV,"fabric-loader":"0.19.5"}}
 iris="enableShaders=true\n"+("shaderPack="+shader[0]["path"].split("/")[1]+"\n" if shader else "")
-with zipfile.ZipFile(out+"/Eddies-Civ-Welt-1.0.0.mrpack","w",zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(out+"/Eddies-Civ-Welt-1.1.0.mrpack","w",zipfile.ZIP_DEFLATED) as z:
     z.writestr("modrinth.index.json",json.dumps(idx,indent=1))
     z.writestr("overrides/config/iris.properties",iris)
 print("OK",len(idx["files"]))
+
+from collections import defaultdict
+by={e["_slug"]:e for e in files.values()}
+L=["# Modliste – Eddies Civ Welt 1.1.0","","Minecraft 26.3 · Fabric Loader 0.19.5 · Eddies Civ Mod 1.1.0 · %d Dateien (inkl. Bibliotheken)"%len(files),"","Automatisch erzeugt (`modpack/tools/build.py`).",""]
+named={"eddies-civ-mod"}
+L+=["## Eddies Civ Mod","- Eddies Civ Mod 1.1.0 ([GitHub](https://github.com/eddie-ljb/eddies-civ-mod))",""]
+for c,sl in MODS.items():
+    L.append("## "+c.replace("-"," / "))
+    for s in sl:
+        e=by.get(s)
+        if e: L.append(f"- [{s}](https://modrinth.com/project/{s}) {e['_ver']}"+(" _(beta)_" if e['_type']!="release" else "")); named.add(s)
+    L.append("")
+L.append("## Bibliotheken (automatisch)")
+L+=[f"- {s} {e['_ver']}" for s,e in sorted(by.items()) if s not in named and e['path'].startswith('mods/')]
+L+=["","## Shader","- Complementary Reimagined (vorausgewählt in Iris)",""]
+open(out+"/MODLISTE.md","w").write("\n".join(L))
