@@ -73,7 +73,7 @@ print("OK",len(idx["files"]))
 
 from collections import defaultdict
 by={e["_slug"]:e for e in files.values()}
-L=["# Modliste – Eddies Civ Welt 1.1.0","","Minecraft 26.3 · Fabric Loader 0.19.5 · Eddies Civ Mod 1.1.0 · %d Dateien (inkl. Bibliotheken)"%len(files),"","Automatisch erzeugt (`modpack/tools/build.py`).",""]
+L=["# Modliste – Eddies Civ Welt 1.1.0","","Minecraft 26.3 · Fabric Loader 0.19.5 · Eddies Civ Mod 1.1.0 · %d Mods + %d Bibliotheken/Shader = %d Dateien"%(sum(len(v) for v in MODS.values())+1,len(files)-sum(len(v) for v in MODS.values())-1,len(files)),"","Automatisch erzeugt (`modpack/tools/build.py`).",""]
 named={"eddies-civ-mod"}
 L+=["## Eddies Civ Mod","- Eddies Civ Mod 1.1.0 ([GitHub](https://github.com/eddie-ljb/eddies-civ-mod))",""]
 for c,sl in MODS.items():
