@@ -11,6 +11,7 @@ Das Projekt ist ein Gradle-Multi-Modul-Build (`settings.gradle`), nach klassisch
 | `civ-persistence` | SQLite-Anbindung, Schema-Migrationen (`db/migration/V###__*.sql`) |
 | `civ-server` | Server-Ablauf, Befehle (`CivCommands`) und Menülogik, ohne Minecraft-Abhängigkeit – darum per Hand/Unit-Test gut prüfbar |
 | `civ-fabric` | dünner Adapter zu Minecraft und Fabric (Blöcke, Items, Mixins, Client-Screens, Brigadier-Befehlsbaum inkl. `EnglishCommands`) |
+| `civ-mca-addon` | eigenständige Zusatz-Mod (eigene `fabric.mod.json`) für MCA Reborn; hängt per Third-Party-API am Kern, siehe [MCA-Add-on](Admin-MCA-Addon.md) |
 | `civ-sim` | deterministische Simulation (für Balancing/Property-Tests über mehrere Spieltage) |
 
 ## Konventionen

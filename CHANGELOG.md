@@ -1,5 +1,10 @@
 # Changelog
 
+## Unveröffentlicht
+
+- **MCA-Add-on (`civ-mca-addon`):** eigene Zusatz-Mod, die Eddies Civ Mod mit MCA Reborn (Minecraft Comes Alive) verbindet. MCA-Villager behalten Namen und Geschlecht in der Zivilisation, MCA-Ehen und Zivilisations-Ehen bleiben gleich, Kinder von MCA-Eltern kommen als MCA-Baby zur Welt. Siehe Wiki „MCA-Add-on“.
+- **Kern:** neue Erweiterungspunkte `VillagerIdentity.override/forget`, `CivApi.registerBirthSpawner` und öffentliches `CivApi.server()`.
+
 ## 1.1.0
 
 Großes Funktions-Update seit 1.0.0 (252 Commits, rund 746 geänderte Dateien). Die Welt der Dorfbewohner wird deutlich lebendiger und die Staatsmacht vollständiger: Dorfbewohner gründen Gemeinden, Firmen und Parteien, bauen Straßen und Häuser, heiraten, glauben und kämpfen; Spieler und Villager bilden Regierungen, stellen Polizei und Militär, führen Kriege und gestalten Gesetze, Währungen, Flaggen und Hymnen selbst. Dazu kommen ein Gesetzes- und Rechte-Editor im Web, Kredite, ein Personalausweis, die Wiki und eine eigene Projektseite.

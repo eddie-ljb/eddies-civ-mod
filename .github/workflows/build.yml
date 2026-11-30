@@ -44,4 +44,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: Artifacts
-          path: civ-fabric/build/libs/
+          path: |
+            civ-fabric/build/libs/
+            civ-mca-addon/build/libs/

@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "eddies-civ-mca-addon",
+	"version": "${version}",
+	"name": "Eddies Civ Mod x MCA Reborn",
+	"description": "Verbindet Eddies Civ Mod mit MCA Reborn (Minecraft Comes Alive): MCA-Dorfbewohner werden Buerger mit ihrem MCA-Namen und Geschlecht, MCA-Ehen und Zivilisations-Ehen bleiben gleich, und Kinder der Zivilisation kommen als MCA-Babys zur Welt. Auf dem Server installieren (Clients brauchen es nicht).",
+	"authors": [
+		"_eddie_ljb"
+	],
+	"contact": {
+		"sources": "https://github.com/eddie-ljb/eddies-civ-mod",
+		"issues": "https://github.com/eddie-ljb/eddies-civ-mod/issues"
+	},
+	"license": "MPL-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"de.etiennebader.civ.mca.McaAddon"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.164.0",
+		"eddies-civ-mod": "*",
+		"mca": ">=8.2.0"
+	}
+}
