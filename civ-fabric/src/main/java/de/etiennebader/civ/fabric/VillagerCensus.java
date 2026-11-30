@@ -207,7 +207,8 @@ final class VillagerCensus {
             if (parent.isEmpty()) {
                 continue;
             }
-            Villager baby = EntityTypes.VILLAGER.create(level, EntitySpawnReason.BREEDING);
+            Villager baby = de.etiennebader.civ.api.CivApi.spawnBirth(level, parent.get(), child.id().value())
+                    .orElseGet(() -> EntityTypes.VILLAGER.create(level, EntitySpawnReason.BREEDING));
             if (baby == null) {
                 continue;
             }

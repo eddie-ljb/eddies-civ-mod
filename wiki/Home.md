@@ -27,6 +27,7 @@ Dieses Wiki ist nach Zielgruppe sortiert: Spieler finden hier, wie man Gemeinden
 - [Sicherungen und Webseiten-Betrieb](Admin-Sicherungen-und-Webseite.md) – Datensicherung, Wiederherstellung, Reverse-Proxy/HTTPS, Absicherung
 
 ## Für Entwickler
+- [MCA-Add-on](Admin-MCA-Addon.md) – Eddies Civ Mod zusammen mit MCA Reborn (Minecraft Comes Alive)
 - [Architektur](Entwickler-Architektur.md) – Modulaufbau und Verantwortlichkeiten
 
 ## Hinweis zu diesem Wiki

@@ -1,6 +1,7 @@
 // Gemeinsame Konvention für alle reinen Java-Module (ohne Minecraft): Java 25, UTF-8, JUnit 5.
 plugins {
     id 'java'
+    id 'maven-publish'
 }
 
 repositories {
@@ -8,6 +9,7 @@ repositories {
 }
 
 java {
+    withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
@@ -28,5 +30,14 @@ tasks.named('test') {
     testLogging {
         events 'failed', 'skipped'
         exceptionFormat 'full'
+    }
+}
+
+// Fuer Zusatz-Mods (JitPack, mavenLocal): jedes Modul als Maven-Artefakt
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
     }
 }

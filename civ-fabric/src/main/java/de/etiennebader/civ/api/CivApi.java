@@ -62,8 +62,64 @@ public final class CivApi {
         return new CivLaw(key, scope.internal());
     }
 
-    /** Die laufende Zivilisation; leer, solange kein Server läuft. */
-    static Optional<CivServer> server() {
+    /** Geschlecht eines Dorfbewohners für {@link #overrideVillagerIdentity}. */
+    public enum Sex {
+        FEMALE, MALE, DIVERSE
+    }
+
+    /**
+     * Gibt einem Dorfbewohner Namen und Geschlecht vor, die überall in der Zivilisation gelten (Ausweis, Zeitung,
+     * Gerichtsakte, Menüs). Nur im Speicher: die Zusatz-Mod setzt sie beim Laden des Dorfbewohners neu.
+     */
+    public static void overrideVillagerIdentity(java.util.UUID villager, String name, Sex sex) {
+        Objects.requireNonNull(villager, "villager");
+        Objects.requireNonNull(name, "name");
+        Objects.requireNonNull(sex, "sex");
+        de.etiennebader.civ.domain.population.VillagerIdentity.override(villager, name,
+                de.etiennebader.civ.domain.population.Gender.valueOf(sex.name()));
+    }
+
+    /** Nimmt {@link #overrideVillagerIdentity} zurück. */
+    public static void forgetVillagerIdentity(java.util.UUID villager) {
+        de.etiennebader.civ.domain.population.VillagerIdentity.forget(villager);
+    }
+
+    /** Erzeugt das Baby-Entity für eine Geburt; Zusatz-Mods (z. B. MCA) können so eigene Dorfbewohner einsetzen. */
+    @FunctionalInterface
+    public interface BirthSpawner {
+        /**
+         * @param level  Welt, in der das Kind erscheint
+         * @param parent ein Elternteil, bei dem das Kind erscheint
+         * @param childId feste UUID, die das Kind tragen muss
+         * @return das noch nicht eingefügte Baby, oder leer, wenn dieser Spawner nicht zuständig ist
+         */
+        Optional<net.minecraft.world.entity.npc.villager.Villager> create(
+                net.minecraft.server.level.ServerLevel level,
+                net.minecraft.world.entity.npc.villager.Villager parent, java.util.UUID childId);
+    }
+
+    private static final java.util.List<BirthSpawner> BIRTH_SPAWNERS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Meldet einen Geburts-Spawner an; der erste zuständige gewinnt, sonst entsteht ein Vanilla-Dorfbewohner. */
+    public static void registerBirthSpawner(BirthSpawner spawner) {
+        BIRTH_SPAWNERS.add(Objects.requireNonNull(spawner, "spawner"));
+    }
+
+    /** Intern: Baby von einem angemeldeten Spawner, falls einer zuständig ist. */
+    public static Optional<net.minecraft.world.entity.npc.villager.Villager> spawnBirth(
+            net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.npc.villager.Villager parent,
+            java.util.UUID childId) {
+        for (BirthSpawner spawner : BIRTH_SPAWNERS) {
+            Optional<net.minecraft.world.entity.npc.villager.Villager> baby = spawner.create(level, parent, childId);
+            if (baby.isPresent()) {
+                return baby;
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Die laufende Zivilisation; leer, solange kein Server läuft. Für Zusatz-Mods zugänglich. */
+    public static Optional<CivServer> server() {
         CivServerHost current = host;
         return current == null ? Optional.empty() : current.current();
     }

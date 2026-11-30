@@ -11,6 +11,7 @@ Das Projekt ist ein Gradle-Multi-Modul-Build (`settings.gradle`), nach klassisch
 | `civ-persistence` | SQLite-Anbindung, Schema-Migrationen (`db/migration/V###__*.sql`) |
 | `civ-server` | Server-Ablauf, Befehle (`CivCommands`) und Menülogik, ohne Minecraft-Abhängigkeit – darum per Hand/Unit-Test gut prüfbar |
 | `civ-fabric` | dünner Adapter zu Minecraft und Fabric (Blöcke, Items, Mixins, Client-Screens, Brigadier-Befehlsbaum inkl. `EnglishCommands`) |
+| `civ-mca-addon` | eigenständige Zusatz-Mod (eigene `fabric.mod.json`) für MCA Reborn; hängt per Third-Party-API am Kern, siehe [MCA-Add-on](Admin-MCA-Addon.md) |
 | `civ-sim` | deterministische Simulation (für Balancing/Property-Tests über mehrere Spieltage) |
 
 ## Konventionen
@@ -67,6 +68,21 @@ ist erlaubt; Admins mit `/civ admin umgehen` ebenfalls.
 verbietet. Anmeldung nur vor dem Serverstart. Anzeigename: Sprachschlüssel `eddies-civ-mod.law.<id>` in der
 Sprachdatei der fremden Mod. Wird die Mod entfernt, verwirft der Spielstand ihre Gesetze beim Laden statt
 abzubrechen. Das Paket `de.etiennebader.civ.api` ist die stabile Oberfläche; alles andere ist intern.
+
+### Als Abhängigkeit einbinden (JitPack)
+Alle Module werden per `maven-publish` als Maven-Artefakte veröffentlicht; [JitPack](https://jitpack.io) baut sie aus einem Git-Tag (`jitpack.yml`, JDK 25). In der `build.gradle` einer Zusatz-Mod:
+
+```groovy
+repositories { maven { url 'https://jitpack.io' } }
+dependencies {
+    // Version = Git-Tag, z. B. 1.1.0
+    compileOnly 'com.github.eddie-ljb.eddies-civ-mod:civ-fabric:1.1.0'
+    // nur wenn die Mod domain-/server-Klassen direkt nutzt:
+    compileOnly 'com.github.eddie-ljb.eddies-civ-mod:civ-domain:1.1.0'
+    compileOnly 'com.github.eddie-ljb.eddies-civ-mod:civ-server:1.1.0'
+}
+```
+Die POMs führen die Kern-Module nur als `runtime`, Minecraft, Loader und Fabric API deklariert die Zusatz-Mod selbst. Lokal geht auch `./gradlew publishToMavenLocal` und `mavenLocal()`. Die ersten Namen-/Geburts-Haken für Zusatz-Mods sind `CivApi.overrideVillagerIdentity`, `CivApi.forgetVillagerIdentity` und `CivApi.registerBirthSpawner`.
 
 ## Neu: Wegebau, Namen, Logos
 - `civ-server/.../road/RoadService` verwaltet Wegebauten (`roads.tsv`); `civ-fabric/.../RoadSites` legt die Felder in die Welt. Das Bauamt aus Dorfbewohnern gründet Straßen in `construction/TownPlanning`.

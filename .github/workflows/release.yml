@@ -51,6 +51,8 @@ jobs:
           files: |
             civ-fabric/build/libs/eddies-civ-mod-*.jar
             !civ-fabric/build/libs/*-sources.jar
+            civ-mca-addon/build/libs/eddies-civ-mca-addon-*.jar
+            !civ-mca-addon/build/libs/*-sources.jar
 
       - name: Changelog aus dem GitHub-Release holen
         env:

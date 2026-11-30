@@ -3,7 +3,9 @@ package de.etiennebader.civ.domain.population;
 import de.etiennebader.civ.domain.actor.PersonRef;
 
 import java.math.BigInteger;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Bürgerlicher Name und eindeutige Registernummer, abgeleitet aus der unveränderten Minecraft-UUID. */
 public record VillagerIdentity(String fullName, String registerNumber) {
@@ -37,7 +39,27 @@ public record VillagerIdentity(String fullName, String registerNumber) {
         return new VillagerIdentity(nameOf(uuid), "V-" + number);
     }
 
+    /** Namen und Geschlecht, die eine Zusatz-Mod für einzelne Dorfbewohner vorgibt (z. B. MCA-Villager). Nur im Speicher. */
+    private record Override(String name, Gender gender) {
+    }
+
+    private static final Map<UUID, Override> OVERRIDES = new ConcurrentHashMap<>();
+
+    /** Überschreibt Name und Geschlecht eines Dorfbewohners; gilt, bis {@link #forget} es zurücknimmt. */
+    public static void override(UUID uuid, String name, Gender gender) {
+        OVERRIDES.put(uuid, new Override(name, gender));
+    }
+
+    /** Nimmt eine Überschreibung zurück; danach gilt wieder der aus der UUID abgeleitete Name. */
+    public static void forget(UUID uuid) {
+        OVERRIDES.remove(uuid);
+    }
+
     public static String nameOf(UUID uuid) {
+        Override given = OVERRIDES.get(uuid);
+        if (given != null) {
+            return given.name();
+        }
         int last = Math.floorMod(uuid.getLeastSignificantBits() ^ Long.rotateLeft(uuid.getMostSignificantBits(), 31),
                 LAST_NAMES.length);
         return FIRST_NAMES[firstNameIndex(uuid)] + " " + LAST_NAMES[last];
@@ -45,6 +67,10 @@ public record VillagerIdentity(String fullName, String registerNumber) {
 
     /** Geschlecht eines Dorfbewohners, passend zu seinem Vornamen. */
     public static Gender genderOf(UUID uuid) {
+        Override given = OVERRIDES.get(uuid);
+        if (given != null) {
+            return given.gender();
+        }
         return FEMALE[firstNameIndex(uuid)] ? Gender.FEMALE : Gender.MALE;
     }
 
