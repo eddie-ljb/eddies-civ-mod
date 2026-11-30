@@ -1,0 +1,6 @@
+# JitPack baut aus einem Git-Tag die Maven-Artefakte (civ-domain, civ-application, civ-server, civ-fabric ...)
+# fuer Zusatz-Mods. Der Build braucht Java 25 und baut ohne Tests, damit der Abruf schnell bleibt.
+jdk:
+  - openjdk25
+install:
+  - ./gradlew publishToMavenLocal -x test --no-daemon

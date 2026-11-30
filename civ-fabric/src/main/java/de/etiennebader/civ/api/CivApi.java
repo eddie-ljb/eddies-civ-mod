@@ -62,6 +62,28 @@ public final class CivApi {
         return new CivLaw(key, scope.internal());
     }
 
+    /** Geschlecht eines Dorfbewohners für {@link #overrideVillagerIdentity}. */
+    public enum Sex {
+        FEMALE, MALE, DIVERSE
+    }
+
+    /**
+     * Gibt einem Dorfbewohner Namen und Geschlecht vor, die überall in der Zivilisation gelten (Ausweis, Zeitung,
+     * Gerichtsakte, Menüs). Nur im Speicher: die Zusatz-Mod setzt sie beim Laden des Dorfbewohners neu.
+     */
+    public static void overrideVillagerIdentity(java.util.UUID villager, String name, Sex sex) {
+        Objects.requireNonNull(villager, "villager");
+        Objects.requireNonNull(name, "name");
+        Objects.requireNonNull(sex, "sex");
+        de.etiennebader.civ.domain.population.VillagerIdentity.override(villager, name,
+                de.etiennebader.civ.domain.population.Gender.valueOf(sex.name()));
+    }
+
+    /** Nimmt {@link #overrideVillagerIdentity} zurück. */
+    public static void forgetVillagerIdentity(java.util.UUID villager) {
+        de.etiennebader.civ.domain.population.VillagerIdentity.forget(villager);
+    }
+
     /** Erzeugt das Baby-Entity für eine Geburt; Zusatz-Mods (z. B. MCA) können so eigene Dorfbewohner einsetzen. */
     @FunctionalInterface
     public interface BirthSpawner {

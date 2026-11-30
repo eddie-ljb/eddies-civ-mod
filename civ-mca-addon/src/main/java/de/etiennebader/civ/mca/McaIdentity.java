@@ -1,7 +1,6 @@
 package de.etiennebader.civ.mca;
 
-import de.etiennebader.civ.domain.population.Gender;
-import de.etiennebader.civ.domain.population.VillagerIdentity;
+import de.etiennebader.civ.api.CivApi;
 import net.conczin.mca.entity.VillagerEntityMCA;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -14,11 +13,11 @@ final class McaIdentity {
     }
 
     static void apply(VillagerEntityMCA villager) {
-        VillagerIdentity.override(villager.getUUID(), villager.getName().getString(), genderOf(villager));
+        CivApi.overrideVillagerIdentity(villager.getUUID(), villager.getName().getString(), genderOf(villager));
     }
 
     static void release(VillagerEntityMCA villager) {
-        VillagerIdentity.forget(villager.getUUID());
+        CivApi.forgetVillagerIdentity(villager.getUUID());
     }
 
     /** Umbenennungen in MCA (Namensfeld, Spieler-Eingabe) nachziehen. */
@@ -39,11 +38,11 @@ final class McaIdentity {
         return found;
     }
 
-    static Gender genderOf(VillagerEntityMCA villager) {
+    static CivApi.Sex genderOf(VillagerEntityMCA villager) {
         return switch (villager.getGenetics().getGender()) {
-            case FEMALE -> Gender.FEMALE;
-            case MALE -> Gender.MALE;
-            default -> Gender.DIVERSE;
+            case FEMALE -> CivApi.Sex.FEMALE;
+            case MALE -> CivApi.Sex.MALE;
+            default -> CivApi.Sex.DIVERSE;
         };
     }
 }

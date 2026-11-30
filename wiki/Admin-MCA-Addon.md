@@ -24,6 +24,6 @@ Nicht abgeglichen: Skins nach Beruf (MCA zeichnet eigene Modelle, Berufs-Kleidun
 
 ## Für Entwickler
 - Modul `civ-mca-addon`, Pakete `de.etiennebader.civ.mca`: `McaAddon` (Einstieg, 10-s-Takt), `McaIdentity`, `McaMarriages`, `McaBirths`.
-- Haken im Kern: `VillagerIdentity.override/forget` (Name/Geschlecht je UUID), `CivApi.registerBirthSpawner` und `CivApi.server()`.
+- Haken im Kern (Paket `api`): `CivApi.overrideVillagerIdentity/forgetVillagerIdentity` (Name/Geschlecht je UUID), `CivApi.registerBirthSpawner` und `CivApi.server()`.
 - MCA ist nur `compileOnly` (Modrinth-Maven, Version `mca_version` in `gradle.properties`); beim Wechsel der Minecraft-Version muss sie mitwandern.
 - Bauen: `./gradlew :civ-mca-addon:build` → `civ-mca-addon/build/libs/`.

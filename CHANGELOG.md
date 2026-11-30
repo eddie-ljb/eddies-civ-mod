@@ -3,7 +3,7 @@
 ## Unveröffentlicht
 
 - **MCA-Add-on (`civ-mca-addon`):** eigene Zusatz-Mod, die Eddies Civ Mod mit MCA Reborn (Minecraft Comes Alive) verbindet. MCA-Villager behalten Namen und Geschlecht in der Zivilisation, MCA-Ehen und Zivilisations-Ehen bleiben gleich, Kinder von MCA-Eltern kommen als MCA-Baby zur Welt. Siehe Wiki „MCA-Add-on“.
-- **Kern:** neue Erweiterungspunkte `VillagerIdentity.override/forget`, `CivApi.registerBirthSpawner` und öffentliches `CivApi.server()`.
+- **Kern:** neue Erweiterungspunkte `CivApi.overrideVillagerIdentity/forgetVillagerIdentity`, `CivApi.registerBirthSpawner` und öffentliches `CivApi.server()`. Alle Module werden als Maven-Artefakte veröffentlicht (`maven-publish`, `jitpack.yml`), damit Zusatz-Mods den Kern per JitPack einbinden können.
 
 ## 1.1.0
 
